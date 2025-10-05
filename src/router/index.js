@@ -1,24 +1,35 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
+import Pocetna from '../views/PocetnaStranica.vue'
+import Galerija from '../views/GalerijaStranica.vue'
+import MojNalog from '../views/MojNalog.vue'
+import ONama from '../views/ONama.vue'
+
+import AranzmaniLayout from '../views/AranzmaniLayout.vue'
+import AranzmaniEvropa from '../views/AranzmaniEvropa.vue'
+import AranzmaniLjeto from '../views/AranzmaniLjeto.vue'
+import AranzmaniZima from '../views/AranzmaniZima.vue'
+import AranzmanDetalji from '../views/AranzmanStranica.vue'
 
 const routes = [
+  { path: '/', name: 'Pocetna', component: Pocetna },
+  { path: '/galerija', name: 'Galerija', component: Galerija },
   {
-    path: '/',
-    name: 'home',
-    component: HomeView
+    path: '/aranzmani',
+    component: AranzmaniLayout,
+    children: [
+      { path: 'evropa', name: 'AranzmaniEvropa', component: AranzmaniEvropa },
+      { path: 'leto2025', name: 'AranzmaniLjeto', component: AranzmaniLjeto },
+      { path: 'zima2025', name: 'AranzmaniZima', component: AranzmaniZima },
+      { path: ':id', name: 'AranzmanDetalji', component: AranzmanDetalji, props: true }
+    ]
   },
-  {
-    path: '/about',
-    name: 'about',
-    // route level code-splitting
-    // this generates a separate chunk (about.[hash].js) for this route
-    // which is lazy-loaded when the route is visited.
-    component: () => import(/* webpackChunkName: "about" */ '../views/AboutView.vue')
-  }
+  { path: '/nalog', name: 'MojNalog', component: MojNalog },
+  { path: '/onama', name: 'ONama', component: ONama },
 ]
 
+
 const router = createRouter({
-  history: createWebHistory(process.env.BASE_URL),
+  history: createWebHistory(),
   routes
 })
 
