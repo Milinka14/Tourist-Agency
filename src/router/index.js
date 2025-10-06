@@ -4,11 +4,11 @@ import Galerija from '../views/GalerijaStranica.vue'
 import MojNalog from '../views/MojNalog.vue'
 import ONama from '../views/ONama.vue'
 
-import AranzmaniLayout from '../views/AranzmaniLayout.vue'
-import AranzmaniEvropa from '../views/AranzmaniEvropa.vue'
-import AranzmaniLjeto from '../views/AranzmaniLjeto.vue'
-import AranzmaniZima from '../views/AranzmaniZima.vue'
-import AranzmanDetalji from '../views/AranzmanStranica.vue'
+import AranzmaniLayout from '../views/aranzmani/AranzmaniLayout.vue'
+import AranzmaniEvropa from '../views/aranzmani/AranzmaniEvropa.vue'
+import AranzmaniLjeto from '../views/aranzmani/AranzmaniLjeto.vue'
+import AranzmaniZima from '../views/aranzmani/AranzmaniZima.vue'
+import AranzmanDetalji from '../views/aranzmani/AranzmanStranica.vue'
 
 const routes = [
   { path: '/', name: 'Pocetna', component: Pocetna },
@@ -30,7 +30,14 @@ const routes = [
 
 const router = createRouter({
   history: createWebHistory(),
-  routes
+  routes,
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) {
+      return savedPosition
+    } else {
+      return { top: 0 }
+    }
+  }
 })
 
 export default router

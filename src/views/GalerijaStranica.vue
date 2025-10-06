@@ -1,8 +1,7 @@
 <template>
   <div class="container mt-5">
-    <h1 class="text-center mb-5">{{ $t("gallery.title") }}</h1>
+    <h1 class="text-center mb-5">Galerija putovanja</h1>
 
-    <!-- Video Gallery -->
     <section class="mb-5">
       <hr style="height: 20px;">
       <div class="row g-4">
@@ -17,16 +16,13 @@
       </div>
     </section>
 
-    <!-- Image Gallery -->
     <section>
       <hr style="height: 20px;">
       <div class="row g-4">
         <div v-for="city in cities" :key="city.name" class="col-md-4">
           <div class="city-card shadow-sm rounded overflow-hidden position-relative">
 
-            <!-- Carousel -->
             <div :id="'carousel-' + city.name" class="carousel slide" data-bs-interval="false">
-              <!-- Indicators -->
               <div class="carousel-indicators">
                 <button
                   v-for="(img, index) in city.images"
@@ -40,7 +36,6 @@
                 ></button>
               </div>
 
-              <!-- Images -->
               <div class="carousel-inner">
                 <div
                   v-for="(img, index) in city.images"
@@ -51,7 +46,6 @@
                 </div>
               </div>
 
-              <!-- Controls -->
               <button class="carousel-control-prev" type="button" :data-bs-target="'#carousel-' + city.name" data-bs-slide="prev">
                 <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                 <span class="visually-hidden">Previous</span>
@@ -62,7 +56,6 @@
               </button>
             </div>
 
-            <!-- Grad + Dugme -->
             <div class="p-3 city-info d-flex justify-content-between align-items-center">
               <h5 class="mb-0 city-name">{{ city.name }}</h5>
               <router-link :to="city.images[0].link" class="btn btn-light btn-sm city-btn">Pogledaj</router-link>

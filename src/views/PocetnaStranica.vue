@@ -100,6 +100,13 @@ export default {
 </script>
 
 <style scoped>
+
+.btn-primary:hover {
+  background-color: #495057;
+  border-color: #004b9a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
 .object-fit-cover {
   object-fit: cover;
 }

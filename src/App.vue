@@ -24,7 +24,6 @@
               <router-link class="nav-link" to="/galerija" @click="resetClicked">Galerija</router-link>
             </li>
 
-            <!-- Mega dropdown -->
             <li class="nav-item dropdown dropdown-hover position-static me-3"
                 @mouseenter="hoverDropdown"
                 @mouseleave="startCloseTimeout"
