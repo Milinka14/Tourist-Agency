@@ -89,6 +89,7 @@ export default {
     };
   },
   computed: {
+    
     topArrangements() {
       return [...this.allArrangements].sort((a, b) => b.rating - a.rating).slice(0, 3);
     },
@@ -100,7 +101,9 @@ export default {
 </script>
 
 <style scoped>
-
+.btn {
+  cursor: pointer;
+}
 .btn-primary:hover {
   background-color: #495057;
   border-color: #004b9a;

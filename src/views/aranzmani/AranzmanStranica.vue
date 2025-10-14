@@ -1,9 +1,20 @@
 <template>
   <div class="container my-5" v-if="arrangement">
+    
     <div class="row">
+      
       <!-- Glavni deo -->
       <div class="col-lg-9">
-        <h1 class="text-center mb-4">{{ arrangement.name }}</h1>
+        <div class="d-flex align-items-center mb-4 position-relative">
+  <router-link
+    :to="backRoute"
+    class="btn btn-outline-primary btn-sm position-absolute start-0 back-btn"
+  >
+    ← Nazad na {{ sectionName }}
+  </router-link>
+
+  <h2 class="text-center flex-grow-1">{{ arrangement.name }}</h2>
+</div>
 
         <div class="card shadow-lg mx-auto border-0">
           <img :src="arrangement.image" class="card-img-top rounded-top" />
@@ -209,7 +220,7 @@ export default {
                     name: "Atina",
                     price: 400,
                     duration: "5 noći / 6 dana",
-                    category: "evropa",
+                    category: "leto2025",
                     description: "Antička Atina – poseta Akropolju, Plaki i uživanje u grčkoj kuhinji.",
                     image: require("@/assets/atina.jpg"),
                     rating: 4.7,
@@ -245,7 +256,7 @@ export default {
                     name: "Hurgada",
                     price: 350,
                     duration: "4 noći / 5 dana",
-                    category: "ljeto2025",
+                    category: "leto2025",
                     description: "Egipatsko letovanje u Hurgadi – sunce, more i all inclusive uživanje.",
                     image: require("@/assets/hurgada.jpg"),
                     rating: 4.4,
@@ -279,7 +290,7 @@ export default {
                     name: "Rim",
                     price: 380,
                     duration: "5 noći / 6 dana",
-                    category: "evropa",
+                    category: "leto2025",
                     description: "Večni grad Rim – Koloseum, Forum Romanum, Vatikan i fontana di Trevi.",
                     image: require("@/assets/rim.jpg"),
                     rating: 4.3,
@@ -368,13 +379,72 @@ export default {
                     hotel: { name: "Jahorina Ski Resort", stars: 4, location: "Blizu ski lifta", service: "All inclusive" },
                     included: ["Prevoz","5 noći u hotelu all inclusive","Ski pass","Pratilac grupe"],
                     excluded: ["Individualni troškovi","Rentiranje ski opreme","Putno osiguranje"]
-                }
+                },
+                {
+  id: 10,
+  name: "Budimpešta",
+  price: 320,
+  duration: "4 noći / 5 dana",
+  category: "evropa",
+  description: "Uživajte u prelepom gradu Budimpešti – termalne banje, Dunav i šetnja starim delom grada.",
+  image: require("@/assets/budimpesta.jpg"),
+  rating: 4.5,
+  date: "2025-08-15",
+  itinerary: [
+    "Dolazak u Budimpeštu, smeštaj u hotelu.",
+    "Obilazak Budimskog zamka i Ribičkog bastiona.",
+    "Šetnja po Andraši aveniji i Trgu heroja.",
+    "Kupanje u termalnim banjama Széchenyi.",
+    "Povratak avionom."
+  ],
+  hotel: { 
+    name: "Hotel Budapest Central", 
+    stars: 4, 
+    location: "U centru grada, blizu Dunava", 
+    service: "Noćenje sa doručkom" 
+  },
+  included: [
+    "Avionski prevoz",
+    "4 noći u hotelu sa doručkom",
+    "Panoramski obilazak grada",
+    "Pratilac grupe"
+  ],
+  excluded: [
+    "Ulaznice za muzeje i termalne banje",
+    "Individualni troškovi",
+    "Putno osiguranje"
+  ]
+}
+
 
                 ]
 
     };
   },
   computed: {
+    sectionName() {
+    const category = this.arrangement?.category || "";
+    switch (category) {
+      case "evropa":
+        return "Evropa";
+      case "leto2025":
+        return "Leto 2025";
+      case "zima2025":
+        return "Zima 2025";
+      default:
+        return "Aranžmani";
+    }
+  },
+    backRoute() {
+      if (!this.arrangement) return '/aranzmani';
+      const category = this.arrangement.category;
+      const map = {
+        evropa: '/aranzmani/evropa',
+        leto2025: '/aranzmani/leto2025',
+        zima2025: '/aranzmani/zima2025'
+      };
+      return map[category] || '/aranzmani';
+    },
     arrangement() {
       const id = parseInt(this.$route.params.id);
       return this.allArrangements.find((a) => a.id === id);
@@ -405,6 +475,9 @@ export default {
 </script>
 
 <style scoped>
+.btn{
+  border-color:white;
+}
 .card-img-top {
   object-fit: cover;
   height: 400px;

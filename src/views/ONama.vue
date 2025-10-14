@@ -16,7 +16,7 @@ Naš sajt za turističke aranžmane ističe se kvalitetom, jednostavnošću i po
       </div>
 
       <div class="col-md-4 mb-3">
-        <img src="https://via.placeholder.com/400x250?text=Na%C5%A1+tim" alt="Naš tim" class="team-img rounded" />
+        <img src="../assets/tim.jpg" alt="Naš tim" class="team-img rounded" />
         <p><em>Naš vredni tim</em></p>
       </div>
 

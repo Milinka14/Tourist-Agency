@@ -82,6 +82,22 @@ export default {
       openGroups: [],
     };
   },
+   watch: {
+    currentId: {
+      immediate: true,
+      handler(newId) {
+        // zatvori sve grupe
+        this.openGroups = this.groupedArrangements.map(() => false);
+
+        // otvori grupu koja sadrži trenutni aranžman
+        this.groupedArrangements.forEach((group, index) => {
+          if (group.items.some(item => item.id === newId)) {
+            this.openGroups[index] = true;
+          }
+        });
+      },
+    },
+  },
   methods: {
     scrollToTop() {
       window.scrollTo({ top: 0, behavior: "smooth" });
